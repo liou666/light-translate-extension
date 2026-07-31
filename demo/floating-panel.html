@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轻译悬浮面板预览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f6f4;
+      color: #1d2b24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f6f4;
+    }
+
+    main {
+      width: min(760px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 64px 0 120px;
+    }
+
+    article {
+      padding: 36px 42px;
+      border: 1px solid rgba(29, 43, 36, .08);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 18px 48px rgba(29, 43, 36, .08);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 30px;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: #56615a;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .demo-note {
+      margin-bottom: 18px;
+      color: #2f7d66;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <div class="demo-note">悬浮球实际运行预览</div>
+      <h1>A calmer way to translate the web</h1>
+      <p>Light Translate keeps the source text in place and adds a readable translation beside it.</p>
+      <p>The floating control can be dragged in any direction, snaps to the closest screen edge, and opens the same translation controls used throughout the extension.</p>
+      <p>Language, service, display, hover, selection, and per-site preferences are stored immediately and shared with the full settings page.</p>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      const previewState = new URLSearchParams(location.search).get("state") || "settings";
+      const realAttachShadow = Element.prototype.attachShadow;
+      Element.prototype.attachShadow = function attachOpenShadow(options) {
+        return realAttachShadow.call(this, { ...options, mode: "open" });
+      };
+
+      const syncState = {
+        uiLanguage: "zh-CN",
+        sourceLanguage: "auto",
+        targetLanguage: "zh-Hans",
+        translationService: "ai",
+        aiProvider: "openai",
+        aiModel: "gpt-5.4-nano",
+        aiProviderSettings: {},
+        aiExpert: "general",
+        contextAwareTranslation: true,
+        autoTranslate: false,
+        autoTranslateHosts: {},
+        autoTranslateLanguages: {},
+        selectionEnabled: true,
+        selectionMode: "button",
+        selectionTranslationService: "inherit",
+        hoverTranslateEnabled: true,
+        hoverTranslateTrigger: "ctrl",
+        imageHoverButtonEnabled: true,
+        imageHoverDelayMs: 200,
+        imageTranslateOnHover: false,
+        mangaPageButtonEnabled: false,
+        imageMangaSegmentationEnabled: true,
+        floatingBallEnabled: true,
+        floatingBallCompact: previewState === "compact",
+        floatingBallDisabledHosts: {},
+        floatingBallClickAction: "panel",
+        floatingBallSide: "right",
+        floatingBallTransparency: 30,
+        translationOnly: false,
+        youtubeBilingualEnabled: true,
+        youtubeBilingualOn: false,
+        translationTheme: "none",
+      };
+      const localState = {
+        floatingBallPosition: { side: "right", yRatio: .08 },
+      };
+      const storageListeners = [];
+      const runtimeListeners = [];
+
+      function createStorageArea(state, areaName) {
+        return {
+          async get(defaults = {}) {
+            if (typeof defaults === "string") return { [defaults]: state[defaults] };
+            if (Array.isArray(defaults)) {
+              return Object.fromEntries(defaults.map((key) => [key, state[key]]));
+            }
+            return { ...defaults, ...state };
+          },
+          async set(values) {
+            const changes = {};
+            for (const [key, newValue] of Object.entries(values)) {
+              changes[key] = { oldValue: state[key], newValue };
+              state[key] = newValue;
+            }
+            queueMicrotask(() => storageListeners.forEach((listener) => listener(changes, areaName)));
+          },
+        };
+      }
+
+      globalThis.chrome = {
+        storage: {
+          sync: createStorageArea(syncState, "sync"),
+          local: createStorageArea(localState, "local"),
+          onChanged: {
+            addListener(listener) {
+              storageListeners.push(listener);
+            },
+          },
+        },
+        runtime: {
+          getURL(path) {
+            return new URL(`../${path}`, location.href).href;
+          },
+          onMessage: {
+            addListener(listener) {
+              runtimeListeners.push(listener);
+            },
+          },
+          async sendMessage(message) {
+            if (message?.type === "LIGHT_TRANSLATE_BATCH") {
+              return {
+                ok: true,
+                data: {
+                  translations: (message.payload?.items || []).map((item) => ({
+                    id: item.id,
+                    translatedText: `[译文] ${item.text}`,
+                  })),
+                },
+              };
+            }
+            return { ok: true, listeners: runtimeListeners.length };
+          },
+        },
+      };
+
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          const root = document.querySelector("#lyt-floating-root");
+          const shadow = root?.shadowRoot;
+          shadow?.querySelector(".dock-close")?.click();
+          if (previewState === "expanded") {
+            const hideToggle = shadow?.querySelector(".floating-settings-hide-toggle");
+            if (hideToggle) {
+              hideToggle.checked = true;
+              hideToggle.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          }
+        }, 180);
+      });
+    })();
+  </script>
+  <script src="../i18n.js"></script>
+  <script src="../content/core.js"></script>
+  <script src="../content/content.js"></script>
+</body>
+</html>

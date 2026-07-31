@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A quiet test page for Lilt</title>
+    <style>
+      body { margin: 0; background: #f3efe7; color: #222821; font-family: Georgia, serif; }
+      main { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 70px 0 120px; }
+      .kicker { color: #a24c37; font: 700 11px/1.2 sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+      h1 { max-width: 650px; font-size: clamp(42px, 7vw, 76px); font-weight: 400; letter-spacing: -.04em; line-height: .98; }
+      h2 { margin-top: 52px; font-size: 26px; }
+      p, li { font-size: 18px; line-height: 1.72; }
+      blockquote { margin: 38px 0; padding-left: 24px; border-left: 3px solid #d65c40; font-size: 24px; font-style: italic; }
+      button { border: 0; border-radius: 999px; background: #1c2a23; color: #f3efe7; cursor: pointer; padding: 12px 18px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">A reading test · 6 minute read</p>
+      <h1>The small rituals that make a city feel like home</h1>
+      <p>We usually remember a city through its landmarks, but we learn to love it through repetition: the same bakery at seven in the morning, the same tree changing color outside a window, the same shortcut taken without thinking.</p>
+      <p>These ordinary routes are a kind of private map. They do not appear in guidebooks, yet they are often the clearest evidence that we have begun to belong somewhere.</p>
+      <blockquote>A home is not only a place we return to. It is also a place that begins to recognize us.</blockquote>
+      <h2>Reading the street slowly</h2>
+      <p>Walking without a destination changes the scale of attention. A painted doorway, a handwritten lunch menu, or a conversation heard at a crossing becomes part of the day instead of background noise.</p>
+      <ul>
+        <li>Notice which windows are already lit before sunrise.</li>
+        <li>Learn the hour when the neighborhood becomes quiet.</li>
+        <li>Return often enough for small changes to become visible.</li>
+      </ul>
+      <button id="add">Add a dynamic paragraph</button>
+      <section id="dynamic"></section>
+    </main>
+    <script>
+      document.querySelector("#add").addEventListener("click", () => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = "This paragraph was added after the page loaded, so it tests whether the extension can follow dynamic articles and single-page applications.";
+        document.querySelector("#dynamic").append(paragraph);
+      });
+    </script>
+  </body>
+</html>

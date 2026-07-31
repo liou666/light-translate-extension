@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="brand.name">轻译</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="home-shell" id="home-shell">
+      <header class="topbar">
+        <div class="header-title">
+          <img class="header-logo" src="../assets/icon-128.png" alt="">
+          <strong data-i18n="brand.name">轻译</strong>
+        </div>
+        <button class="icon-button" id="open-settings" type="button" aria-label="打开完整设置" title="设置" data-i18n-aria-label="popup.settings.open" data-i18n-title="popup.settings.title">
+          <svg class="settings-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <section class="translator-card">
+        <div class="language-route">
+          <div class="language-control" id="source-language-picker">
+            <button class="language-picker-trigger" id="source-language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="source-language-menu" aria-label="选择来源语言" data-i18n-aria-label="popup.language.openSource">
+              <span class="language-picker-copy">
+                <small data-i18n="popup.source">原文</small>
+                <span id="source-language-value">自动识别</span>
+              </span>
+              <span class="language-picker-chevron" aria-hidden="true"></span>
+            </button>
+            <select class="visually-hidden language-native-select" id="source-language" tabindex="-1" aria-hidden="true">
+              <option value="auto" data-i18n="language.autoDetect">自动识别</option>
+              <option value="en">English</option>
+              <option value="zh-Hans">简体中文</option>
+              <option value="zh-Hant">繁體中文</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="pt">Português</option>
+              <option value="ru">Русский</option>
+              <option value="ar">العربية</option>
+            </select>
+            <div class="language-menu" id="source-language-menu" hidden>
+              <label class="language-search" for="source-language-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+                <input id="source-language-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索语言" data-i18n-placeholder="popup.language.searchPlaceholder">
+              </label>
+              <div class="language-option-list" id="source-language-options" role="listbox" aria-label="来源语言" data-i18n-aria-label="popup.sourceAria"></div>
+              <p class="language-empty" id="source-language-empty" hidden data-i18n="popup.language.noResults">没有匹配的语言</p>
+            </div>
+          </div>
+          <span class="route-mark" aria-hidden="true">→</span>
+          <div class="language-control language-control--target" id="target-language-picker">
+            <button class="language-picker-trigger" id="target-language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="target-language-menu" aria-label="选择目标语言" data-i18n-aria-label="popup.language.openTarget">
+              <span class="language-picker-copy">
+                <small data-i18n="popup.target">译文</small>
+                <span id="target-language-value">简体中文</span>
+              </span>
+              <span class="language-picker-chevron" aria-hidden="true"></span>
+            </button>
+            <select class="visually-hidden language-native-select" id="target-language" tabindex="-1" aria-hidden="true">
+              <option value="zh-Hans">简体中文</option>
+              <option value="zh-Hant">繁體中文</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="pt">Português</option>
+              <option value="ru">Русский</option>
+              <option value="ar">العربية</option>
+            </select>
+            <div class="language-menu" id="target-language-menu" hidden>
+              <label class="language-search" for="target-language-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+                <input id="target-language-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索语言" data-i18n-placeholder="popup.language.searchPlaceholder">
+              </label>
+              <div class="language-option-list" id="target-language-options" role="listbox" aria-label="目标语言" data-i18n-aria-label="popup.targetAria"></div>
+              <p class="language-empty" id="target-language-empty" hidden data-i18n="popup.language.noResults">没有匹配的语言</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="engine-card" id="engine-card" data-ai-enabled="true">
+          <div class="engine-card-heading">
+            <h2 data-i18n="popup.mode.title">翻译模式</h2>
+            <button class="ai-setup-shortcut" id="ai-setup-shortcut" type="button" aria-label="打开设置并配置 AI 翻译服务" data-i18n="popup.model.setupAction" data-i18n-aria-label="popup.model.setupActionAria" hidden>设置 AI 服务</button>
+          </div>
+          <div class="translation-mode" role="radiogroup" aria-label="翻译模式" data-i18n-aria-label="popup.mode.title">
+            <button class="translation-mode-button" id="translation-mode-ai" type="button" role="radio" aria-checked="true" tabindex="0">
+              <span class="mode-icon mode-icon--spark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.25 2.5 10.8 6.7 15 8.25l-4.2 1.55L9.25 14l-1.55-4.2L3.5 8.25 7.7 6.7 9.25 2.5Z"></path><path d="m16.5 11.5 1.35 3.65L21.5 16.5l-3.65 1.35L16.5 21.5l-1.35-3.65-3.65-1.35 3.65-1.35 1.35-3.65Z"></path></svg>
+              </span>
+              <span data-i18n="popup.mode.ai">智能翻译</span>
+            </button>
+            <button class="translation-mode-button" id="translation-mode-direct" type="button" role="radio" aria-checked="false" tabindex="-1">
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 5.5 13h6.05l-.75 9L18.5 10h-6.05l.75-8Z"></path></svg>
+              </span>
+              <span data-i18n="popup.mode.direct">快速翻译</span>
+            </button>
+          </div>
+
+          <div class="engine-settings">
+            <div class="engine-service-picker" id="translation-service-picker">
+              <button class="engine-setting engine-service-trigger" id="translation-service-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="translation-service-menu" aria-label="选择翻译服务" data-i18n-aria-label="popup.service.open">
+                <span class="engine-setting-label" id="translation-service-label" data-i18n="popup.model.label">智能模型</span>
+                <span class="engine-picker-value">
+                  <img class="engine-picker-current-icon" id="translation-service-icon" alt="" aria-hidden="true" hidden>
+                  <span class="engine-picker-value-copy" id="translation-service-value" data-i18n="service.ai">AI 模型</span>
+                  <span class="row-chevron" aria-hidden="true"></span>
+                </span>
+              </button>
+              <select class="visually-hidden" id="translation-service" tabindex="-1" aria-hidden="true">
+                <option value="" data-i18n="settings.service.loading">正在加载翻译服务…</option>
+              </select>
+              <div class="engine-picker-menu" id="translation-service-menu" role="listbox" aria-label="翻译服务" data-i18n-aria-label="popup.service" hidden></div>
+            </div>
+
+            <div class="ai-options-setting" id="ai-options-setting">
+              <button class="engine-setting ai-options-trigger" id="ai-options-trigger" type="button" aria-expanded="false" aria-controls="ai-options-popover">
+                <span class="engine-setting-label" data-i18n="popup.smartOptions.label">智能选项</span>
+                <span class="engine-picker-value">
+                  <span class="engine-picker-value-copy" id="ai-options-summary">通用风格 · 已启用上下文理解</span>
+                  <span class="row-chevron" aria-hidden="true"></span>
+                </span>
+              </button>
+              <span class="visually-hidden" id="ai-options-unavailable-description" data-i18n="popup.smartOptions.directUnavailableTooltip">快速翻译不支持翻译风格和上下文理解</span>
+              <div class="ai-options-popover" id="ai-options-popover" hidden>
+                <div class="ai-expert-field" id="ai-expert-field">
+                  <span class="popover-label" data-i18n="popup.smartOptions.style">翻译风格</span>
+                  <select class="visually-hidden" id="ai-expert" tabindex="-1" aria-hidden="true">
+                    <option value="general" data-i18n="expert.general">通用</option>
+                  </select>
+                  <label class="language-search expert-search" for="ai-expert-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+                    <input id="ai-expert-search" type="search" role="combobox" aria-autocomplete="list" aria-controls="ai-expert-options" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="搜索 AI 专家" data-i18n-placeholder="popup.expert.searchPlaceholder">
+                  </label>
+                  <div class="expert-options" id="ai-expert-options" role="listbox" aria-label="翻译风格" data-i18n-aria-label="popup.smartOptions.style"></div>
+                  <p class="expert-empty" id="ai-expert-empty" hidden data-i18n="popup.expert.noResults">没有匹配的 AI 专家</p>
+                </div>
+                <div class="context-setting" id="context-aware-field">
+                  <span class="context-setting-copy">
+                    <label id="context-aware-label" for="context-aware" data-i18n="popup.context.label">上下文理解</label>
+                    <button class="context-help visually-hidden" type="button" aria-label="了解 AI Context-Aware" aria-describedby="context-aware-tooltip" data-i18n-aria-label="popup.context.learn">?</button>
+                    <span class="context-tooltip" id="context-aware-tooltip" role="tooltip" data-i18n="popup.context.tooltip">结合整页内容，提升翻译准确性</span>
+                  </span>
+                  <label class="switch" for="context-aware" aria-label="启用 AI Context-Aware" data-i18n-aria-label="popup.context.enable">
+                    <input id="context-aware" type="checkbox">
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="page-translation-error" class="page-error" role="alert" hidden></p>
+
+        <div class="translation-actions">
+          <button class="display-mode-button" id="bilingual-display" type="button" aria-pressed="false" aria-label="当前为双语对照，点击切换为仅显示译文" aria-describedby="display-mode-tooltip" data-i18n-aria-label="popup.display.bilingualAria">
+            <svg class="display-mode-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path>
+            </svg>
+            <span class="visually-hidden" id="bilingual-state" data-i18n="popup.display.bilingual">双语</span>
+            <span class="display-mode-tooltip" id="display-mode-tooltip" role="tooltip">
+              <strong id="display-mode-tooltip-title" data-i18n="popup.display.bilingualTitle">当前为双语对照</strong>
+              <span id="display-mode-tooltip-hint" data-i18n="popup.display.toTranslation">点击切换为仅译文</span>
+            </span>
+          </button>
+          <button class="translate-button" id="translate-page" type="button" aria-live="polite">
+            <svg class="translate-button-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.25 2.5 10.8 6.7 15 8.25l-4.2 1.55L9.25 14l-1.55-4.2L3.5 8.25 7.7 6.7 9.25 2.5Z"></path><path d="m16.5 11.5 1.35 3.65L21.5 16.5l-3.65 1.35L16.5 21.5l-1.35-3.65-3.65-1.35 3.65-1.35 1.35-3.65Z"></path></svg>
+            <span id="primary-label" data-i18n="popup.translatePage">翻译当前页面</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="home-quick-card" aria-label="翻译快捷设置" data-i18n-aria-label="popup.quickCard.aria">
+        <div class="site-rule-control" id="site-rule-control">
+          <button class="home-quick-row" id="site-rule-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="site-rule-menu" disabled>
+            <span class="home-quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.2 2.3 3.25 5.15 3.25 8.5S14.2 18.2 12 20.5M12 3.5C9.8 5.8 8.75 8.65 8.75 12S9.8 18.2 12 20.5"></path></svg>
+            </span>
+            <strong data-i18n="popup.siteRule.homeTitle">本网站翻译规则</strong>
+            <span class="home-quick-value" id="site-rule-value" data-i18n="popup.site.detecting">正在识别…</span>
+            <span class="home-row-chevron home-row-chevron--down" aria-hidden="true"></span>
+          </button>
+          <select class="visually-hidden" id="site-auto-mode" tabindex="-1" aria-hidden="true">
+            <option value="follow" data-i18n="popup.siteRule.follow">跟随全局规则</option>
+            <option value="always" data-i18n="popup.siteRule.always">总是翻译该网站</option>
+            <option value="never" data-i18n="popup.siteRule.never">永不翻译该网站</option>
+          </select>
+          <div class="site-rule-menu" id="site-rule-menu" role="listbox" tabindex="0" aria-label="本网站翻译规则" data-i18n-aria-label="popup.siteRule.title" hidden>
+            <div class="site-rule-option" id="site-rule-option-follow" role="option" data-site-rule-value="follow">
+              <span data-i18n="popup.siteRule.follow">跟随全局规则</span><span class="option-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="site-rule-option" id="site-rule-option-always" role="option" data-site-rule-value="always">
+              <span data-i18n="popup.siteRule.always">总是翻译该网站</span><span class="option-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="site-rule-option" id="site-rule-option-never" role="option" data-site-rule-value="never">
+              <span data-i18n="popup.siteRule.never">永不翻译该网站</span><span class="option-check" aria-hidden="true">✓</span>
+            </div>
+          </div>
+        </div>
+        <button class="home-quick-row" id="open-auto-quick-sheet" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="auto-quick-sheet">
+          <span class="home-quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"></rect><path d="M12 3v6"></path></svg>
+          </span>
+          <strong data-i18n="popup.autoQuick.homeTitle">自动与快捷翻译</strong>
+          <span class="home-quick-value" id="auto-quick-summary" data-i18n="popup.autoQuick.none">未开启</span>
+          <span class="home-row-chevron home-row-chevron--right" aria-hidden="true"></span>
+        </button>
+      </section>
+    </main>
+
+    <div class="auto-quick-layer" id="auto-quick-layer" data-open="false" hidden>
+      <div class="auto-quick-backdrop" id="auto-quick-backdrop" aria-hidden="true"></div>
+      <section class="auto-quick-sheet" id="auto-quick-sheet" role="dialog" aria-modal="true" aria-labelledby="auto-quick-title" tabindex="-1">
+        <header class="auto-quick-sheet__header">
+          <h2 id="auto-quick-title" data-i18n="popup.autoQuick.title">自动与快捷翻译</h2>
+          <button class="sheet-close-button" id="close-auto-quick-sheet" type="button" aria-label="关闭自动与快捷翻译" data-i18n-aria-label="popup.autoQuick.close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </header>
+        <div class="auto-quick-sheet__body">
+          <section class="sheet-group" aria-labelledby="automatic-translation-heading">
+            <h3 id="automatic-translation-heading" data-i18n="popup.autoQuick.autoSection">自动翻译</h3>
+            <label class="sheet-auto-row" id="language-auto-field" for="language-auto-translate" data-disabled="true">
+              <span class="sheet-setting-copy">
+                <strong id="language-auto-label" data-i18n="popup.autoQuick.detectingLanguage">正在识别页面语言…</strong>
+                <small id="language-auto-summary" hidden></small>
+              </span>
+              <span class="switch">
+                <input id="language-auto-translate" type="checkbox" role="switch" disabled>
+                <span class="switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </section>
+
+          <section class="sheet-group sheet-group--quick" aria-labelledby="quick-translation-heading">
+            <h3 id="quick-translation-heading" data-i18n="popup.autoQuick.quickSection">快捷翻译</h3>
+            <div class="sheet-quick-card">
+              <div class="sheet-feature" id="hover-translate-field">
+                <label class="sheet-main-row" for="hover-translate-enabled">
+                  <strong data-i18n="popup.hover.label">鼠标悬停翻译</strong>
+                  <span class="switch">
+                    <input id="hover-translate-enabled" type="checkbox" role="switch">
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+                <label class="sheet-subsetting" id="hover-trigger-field">
+                  <span data-i18n="popup.autoQuick.triggerMethod">触发方式</span>
+                  <span class="sheet-select-control">
+                    <select id="hover-translate-trigger" aria-label="鼠标悬停翻译触发方式" data-i18n-aria-label="popup.hover.triggerAria">
+                      <option value="ctrl" data-i18n="popup.hover.ctrl">按 Control 触发</option>
+                      <option value="shift" data-i18n="popup.hover.shift">按 Shift 触发</option>
+                      <option value="alt">按 Option 触发</option>
+                      <option value="backquote" data-i18n="popup.hover.backquote">按 ` 键触发</option>
+                      <option value="hold" data-i18n="popup.hover.hold">长按鼠标左键</option>
+                      <option value="immediate" data-i18n="popup.hover.immediate">直接触发</option>
+                      <option value="custom" data-i18n="popup.hover.custom">自定义快捷键</option>
+                    </select>
+                    <span class="sheet-select-chevron" aria-hidden="true"></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="sheet-feature" id="selection-translate-field">
+                <label class="sheet-main-row" for="selection-enabled">
+                  <strong data-i18n="popup.selection.label">划词翻译</strong>
+                  <span class="switch">
+                    <input id="selection-enabled" type="checkbox" role="switch">
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+                <label class="sheet-subsetting" id="selection-mode-field">
+                  <span data-i18n="popup.autoQuick.triggerBehavior">触发行为</span>
+                  <span class="sheet-select-control">
+                    <select id="selection-mode" aria-label="划词翻译触发方式" data-i18n-aria-label="popup.selection.triggerAria">
+                      <option value="instant" data-i18n="popup.selection.instant">选中后直接翻译</option>
+                      <option value="button" data-i18n="popup.selection.button">显示翻译按钮</option>
+                      <option value="dot" data-i18n="popup.selection.dot">显示小圆点</option>
+                      <option value="ctrl" data-i18n="popup.selection.ctrl">按 Ctrl 触发</option>
+                      <option value="alt">按 Option 触发</option>
+                      <option value="shift" data-i18n="popup.selection.shift">按 Shift 触发</option>
+                    </select>
+                    <span class="sheet-select-chevron" aria-hidden="true"></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <button class="reset-auto-quick" id="reset-auto-quick" type="button" data-i18n="popup.autoQuick.reset">恢复默认设置</button>
+          <div class="reset-confirmation" id="reset-auto-quick-confirmation" role="group" aria-labelledby="reset-auto-quick-question" hidden>
+            <p id="reset-auto-quick-question" data-i18n="popup.autoQuick.resetQuestion">恢复本页中的自动与快捷设置？</p>
+            <div class="reset-confirmation__actions">
+              <button id="cancel-reset-auto-quick" type="button" data-i18n="popup.reloadPrompt.cancel">取消</button>
+              <button id="confirm-reset-auto-quick" type="button" data-i18n="popup.autoQuick.confirmReset">恢复</button>
+            </div>
+          </div>
+          <div class="sheet-safe-space" aria-hidden="true"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="popup-live-region" class="visually-hidden" aria-live="polite"></div>
+    <div class="popup-toast" id="popup-toast" role="status" hidden></div>
+    <div class="reload-prompt" id="reload-prompt" hidden>
+      <section class="reload-prompt__panel" role="dialog" aria-modal="true" aria-labelledby="reload-prompt-title">
+        <button class="reload-prompt__close" id="reload-prompt-close" type="button" aria-label="关闭刷新提示" data-i18n-aria-label="popup.reloadPrompt.close">
+          <span aria-hidden="true">×</span>
+        </button>
+        <h2 id="reload-prompt-title" data-i18n="popup.reloadPrompt.title">重新加载此页面，即可在该网站上使用轻译</h2>
+        <div class="reload-prompt__actions">
+          <button class="reload-prompt__button reload-prompt__button--secondary" id="reload-prompt-cancel" type="button" data-i18n="popup.reloadPrompt.cancel">取消</button>
+          <button class="reload-prompt__button reload-prompt__button--primary" id="reload-prompt-confirm" type="button" data-i18n="popup.reloadPrompt.reload">重新加载</button>
+        </div>
+      </section>
+    </div>
+    <script src="../i18n.js"></script>
+    <script src="../provider-branding.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

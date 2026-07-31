@@ -1,0 +1,17 @@
+{
+  "extensionName": {
+    "message": "Qingyi Translate"
+  },
+  "extensionShortName": {
+    "message": "Qingyi"
+  },
+  "extensionDescription": {
+    "message": "Lightweight bilingual page and selection translation that preserves the original text."
+  },
+  "actionTitle": {
+    "message": "Qingyi Translate"
+  },
+  "hoverCommandDescription": {
+    "message": "Translate or restore the paragraph under the pointer"
+  }
+}

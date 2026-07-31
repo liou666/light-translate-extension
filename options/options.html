@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="settings.metaTitle">轻译 · 设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <div class="settings-shell">
+      <aside class="sidebar">
+        <div class="brand-lockup">
+          <img class="brand-mark" src="../assets/icon-128.png" alt="">
+          <span><strong data-i18n="brand.name">轻译</strong><small data-i18n="settings.brandSubtitle">设置</small></span>
+        </div>
+        <p class="sidebar-intro" data-i18n="settings.sidebarIntro">设置网页、图像、划词翻译和双语字幕。</p>
+        <nav aria-label="设置分类" data-i18n-aria-label="settings.brandSubtitle">
+          <a class="active" href="#general" data-i18n="settings.nav.general">基本设置</a>
+          <a href="#translation-engine" data-i18n="settings.nav.service">翻译服务</a>
+          <a href="#ai-expert-settings" data-i18n="settings.nav.aiExpert">AI 专家</a>
+          <a href="#automation" data-i18n="settings.nav.automation">自动翻译</a>
+          <a href="#subtitles" data-i18n="settings.nav.subtitles">视频字幕</a>
+          <a href="#selection-translation" data-i18n="settings.nav.selection">划词翻译</a>
+          <a href="#hover-translation" data-i18n="settings.nav.hover">鼠标悬停</a>
+          <a href="#image-translation" data-i18n="settings.nav.imageTranslation">图像 / 漫画</a>
+          <a href="#floating-ball" data-i18n="settings.nav.floating">悬浮球</a>
+          <a href="#shortcuts" data-i18n="settings.nav.shortcuts">快捷键</a>
+        </nav>
+      </aside>
+
+      <main class="settings-main">
+        <header class="settings-hero" hidden>
+          <div>
+            <h1 data-i18n="settings.hero.title">轻译设置</h1>
+            <p data-i18n="settings.hero.description">设置会即时同步到所有已经打开的网页，无需保存按钮。</p>
+          </div>
+        </header>
+
+        <section class="settings-section" id="general">
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.general.title">基本设置</h2><p data-i18n="settings.general.description">设置常用的翻译语言、服务和译文显示方式。</p></div>
+          </header>
+          <div class="section-card">
+            <label class="setting-row" for="target-language">
+              <span class="setting-copy"><strong data-i18n="settings.target.label">目标语言</strong><small data-i18n="settings.target.hint">网页翻译、划词和字幕默认使用这个语言。</small></span>
+              <select id="target-language" data-setting="targetLanguage">
+                <option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option>
+                <option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option>
+                <option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option>
+                <option value="ru">Русский</option><option value="ar">العربية</option>
+              </select>
+            </label>
+            <div class="setting-row">
+              <span class="setting-copy"><strong data-i18n="settings.service.label">翻译服务</strong><small data-i18n="settings.service.hint">AI 使用你的 Provider Key；Google 和 Bing 无需填写 Key。</small></span>
+              <span class="setting-control-stack">
+                <span class="translation-service-control">
+                  <img class="translation-service-current-icon" id="translation-service-icon" alt="" aria-hidden="true" hidden>
+                  <select id="translation-service"><option value="" data-i18n="settings.service.loading">正在加载翻译服务…</option></select>
+                </span>
+                <button class="service-test-action" id="test-translation-service" type="button" data-i18n="settings.service.test">测试当前服务</button>
+              </span>
+            </div>
+            <label class="setting-row" for="ui-language">
+              <span class="setting-copy"><strong data-i18n="settings.interface.label">界面语言</strong><small data-i18n="settings.interface.hint">“跟随浏览器”会根据 Chrome 的界面语言自动选择。</small></span>
+              <select id="ui-language" data-setting="uiLanguage">
+                <option value="auto" data-i18n="settings.interface.auto">跟随浏览器</option>
+                <option value="zh-CN" data-i18n="settings.interface.zhCN">简体中文</option>
+                <option value="en" data-i18n="settings.interface.en">English</option>
+              </select>
+            </label>
+            <label class="setting-row" for="translation-preference">
+              <span class="setting-copy"><strong data-i18n="settings.preference.label">翻译偏好</strong><small data-i18n="settings.preference.hint">选择翻译后的显示方式：双语对照或仅显示译文。</small></span>
+              <select id="translation-preference">
+                <option value="bilingual" data-i18n="settings.preference.bilingual">双语对照</option>
+                <option value="translation-only" data-i18n="settings.preference.translationOnly">仅显示译文</option>
+              </select>
+            </label>
+            <label class="setting-row" for="translation-theme">
+              <span class="setting-copy"><strong data-i18n="settings.theme.label">译文显示样式</strong><small data-i18n="settings.theme.hint">选择用于区分译文的视觉样式，下方可实时预览。</small></span>
+              <select id="translation-theme" data-setting="translationTheme"></select>
+            </label>
+            <div class="translation-preview" id="translation-preview" data-theme="none" aria-label="译文样式预览" data-i18n-aria-label="settings.theme.previewLabel">
+              <p data-i18n="settings.theme.previewSource">Night gathers, and now my watch begins. I shall live and die at my post.</p>
+              <p class="translation-preview-translation" data-i18n="settings.theme.previewTranslation">长夜将至，我从今开始守望。我将尽忠职守，生死于斯。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" id="translation-engine" hidden>
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.serviceSection.title">翻译服务</h2><p data-i18n="settings.serviceSection.description">开启模型提供商、配置连接信息，并决定哪些模型可以用于翻译。</p></div>
+          </header>
+          <div class="section-card">
+            <div class="provider-workspace">
+              <aside class="provider-list-pane" aria-labelledby="provider-list-title">
+                <div class="provider-pane-heading"><strong id="provider-list-title" data-i18n="settings.providers.title">模型提供商</strong><small data-i18n="settings.providers.hint">开启后，已启用的模型才会出现在翻译服务中。</small></div>
+                <div class="provider-list" id="ai-provider-list"></div>
+              </aside>
+              <div class="provider-config-pane">
+                <header class="provider-config-heading"><div class="provider-config-identity"><img class="provider-config-icon" id="provider-config-icon" alt="" aria-hidden="true" hidden><div><h3 id="provider-config-title">OpenAI</h3><p id="provider-config-status"></p></div></div><span class="provider-state" id="provider-config-state"></span></header>
+                <label class="provider-field" for="ai-api-key">
+                  <span><strong>API Key</strong><small data-i18n="settings.apiKey.hint">仅保存在这台浏览器的本地存储，不会使用 Chrome Sync。</small></span>
+                  <span class="secret-field">
+                    <input id="ai-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="填写 API Key" data-i18n-placeholder="settings.apiKey.placeholder">
+                    <button id="toggle-api-key" type="button" aria-label="显示 API Key" title="显示 API Key" data-i18n="common.show" data-i18n-aria-label="settings.apiKey.show" data-i18n-title="settings.apiKey.show">显示</button>
+                  </span>
+                </label>
+                <label class="provider-field" for="ai-base-url">
+                  <span><strong>Base URL</strong><small data-i18n="settings.baseUrl.hint">使用默认地址，或填写兼容该提供商协议的自定义地址。</small></span>
+                  <input id="ai-base-url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://api.example.com/v1">
+                </label>
+                <section class="provider-models" aria-labelledby="provider-models-title">
+                  <div class="model-toolbar">
+                    <div><strong id="provider-models-title" data-i18n="settings.models.title">可用模型</strong><small id="provider-model-count"></small></div>
+                    <button class="fetch-models-action" id="fetch-provider-models" type="button"><span aria-hidden="true">↻</span><span data-i18n="settings.models.fetch">拉取模型</span></button>
+                  </div>
+                  <label class="model-search" for="ai-model-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="ai-model-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索模型" data-i18n-placeholder="settings.models.search">
+                  </label>
+                  <p class="model-feedback" id="provider-model-feedback" role="status" aria-live="polite"></p>
+                  <div class="provider-model-list" id="ai-provider-models"></div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" id="ai-expert-settings" hidden>
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.aiExpertSection.title">AI 专家</h2><p data-i18n="settings.aiExpertSection.description">安装适合不同内容类型的专家提示词，并选择翻译时使用的术语与语气。</p></div>
+          </header>
+          <div class="section-card ai-expert-workspace">
+            <div class="ai-expert-current-panel ai-only" id="ai-expert-field">
+              <div class="ai-expert-current-row">
+                <span class="setting-copy"><strong data-i18n="settings.expert.current">当前使用</strong><small id="ai-expert-hint" data-i18n="settings.expert.hint">根据内容类型控制术语和语气。</small></span>
+                <select id="ai-expert" data-setting="aiExpert" aria-label="当前 AI 专家" data-i18n-aria-label="settings.expert.current">
+                  <option value="general" data-i18n="expert.general">通用</option>
+                </select>
+              </div>
+            </div>
+
+            <section class="ai-expert-catalog" aria-labelledby="ai-expert-catalog-title">
+              <header class="ai-expert-catalog-heading">
+                <div>
+                  <h3 id="ai-expert-catalog-title" data-i18n="settings.expert.catalogTitle">添加 AI 专家</h3>
+                  <p id="ai-expert-catalog-count"></p>
+                </div>
+                <a href="https://github.com/immersive-translate/prompts" target="_blank" rel="noreferrer" data-i18n="settings.expert.contribute">请求或贡献更多 AI 专家</a>
+              </header>
+              <label class="ai-expert-search" for="ai-expert-search">
+                <span class="visually-hidden" data-i18n="settings.expert.search">搜索 AI 专家</span>
+                <input id="ai-expert-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索名称、作者或用途" data-i18n-placeholder="settings.expert.searchPlaceholder">
+              </label>
+              <div class="ai-expert-grid" id="ai-expert-grid" role="list"></div>
+              <p class="ai-expert-empty" id="ai-expert-empty" hidden data-i18n="settings.expert.noResults">没有匹配的 AI 专家</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="settings-section" id="automation" hidden>
+          <header class="section-heading"><div><h2 data-i18n="settings.automation.title">自动化</h2><p data-i18n="settings.automation.description">打开网页时自动判断，网站级“永不翻译”拥有最高优先级。</p></div></header>
+          <div class="section-card">
+            <label class="setting-row" for="auto-translate">
+              <span class="setting-copy"><strong data-i18n="settings.autoAll.label">自动翻译所有外语网页</strong><small data-i18n="settings.autoAll.hint">识别正文语言，与目标语言不同才会触发。</small></span>
+              <span class="switch"><input id="auto-translate" data-setting="autoTranslate" type="checkbox"><span class="switch-track"></span></span>
+            </label>
+            <div class="rule-manager">
+              <div class="rule-column"><div class="rule-heading"><strong data-i18n="settings.siteRules.label">网站规则</strong><small data-i18n="settings.siteRules.hint">在扩展首页为当前网站添加</small></div><div class="rule-list" id="site-rules"></div></div>
+              <div class="rule-column"><div class="rule-heading"><strong data-i18n="settings.languageRules.label">语言规则</strong><small data-i18n="settings.languageRules.hint">进入这些语言的网页时自动翻译</small></div><div class="rule-list" id="language-rules"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" id="subtitles" hidden>
+          <header class="section-heading"><div><h2 data-i18n="settings.subtitles.title">视频字幕</h2><p data-i18n="settings.subtitles.description">在 YouTube 播放器内加入轻译自己的双语字幕控制。</p></div></header>
+          <div class="section-card">
+            <div class="setting-row">
+              <span class="setting-copy"><strong data-i18n="settings.youtubeService.label">视频字幕翻译服务</strong><small data-i18n="settings.youtubeService.hint">为视频字幕单独指定一个翻译服务。</small></span>
+              <span class="setting-control-stack scoped-service-stack">
+                <span class="translation-service-control">
+                  <img class="translation-service-current-icon" id="youtube-translation-service-icon" alt="" aria-hidden="true" hidden>
+                  <select id="youtube-translation-service"><option value="inherit" data-i18n="settings.youtubeService.inherit">跟网页翻译一致</option></select>
+                </span>
+                <button class="service-test-action" id="test-youtube-translation-service" type="button" data-i18n="settings.youtubeService.test">测试此服务</button>
+              </span>
+            </div>
+            <label class="setting-row" for="youtube-bilingual-enabled">
+              <span class="setting-copy"><strong data-i18n="settings.youtube.label">YouTube 双语字幕</strong><small data-i18n="settings.youtube.hint">在播放器控制栏显示双语按钮，字幕跟随播放进度。</small></span>
+              <span class="switch"><input id="youtube-bilingual-enabled" data-setting="youtubeBilingualEnabled" type="checkbox"><span class="switch-track"></span></span>
+            </label>
+            <div class="setting-row">
+              <span class="setting-copy"><strong data-i18n="settings.youtubeAiSubtitle.label">AI 字幕识别服务</strong><small data-i18n="settings.youtubeAiSubtitle.hint">无原生字幕时，直接使用你的 API Key 识别视频音轨。</small></span>
+              <select id="youtube-ai-subtitle-provider" data-setting="youtubeAiSubtitleProvider">
+                <option value="auto" data-i18n="settings.youtubeAiSubtitle.auto">自动选择 OpenAI / Groq</option>
+                <option value="openai" data-i18n="settings.youtubeAiSubtitle.openai">OpenAI Whisper</option>
+                <option value="groq" data-i18n="settings.youtubeAiSubtitle.groq">Groq Whisper</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <span class="setting-copy"><strong data-i18n="settings.youtubeTarget.label">字幕目标语言</strong><small data-i18n="settings.youtubeTarget.hint">留空时跟随网页翻译目标语言。</small></span>
+              <select id="youtube-target-language" data-setting="youtubeBilingualTargetLanguage">
+                <option value="" data-i18n="settings.youtubeTarget.follow">跟随网页翻译</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option>
+                <option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <span class="setting-copy"><strong data-i18n="settings.youtubeDisplay.label">字幕显示类型</strong><small data-i18n="settings.youtubeDisplay.hint">选择同时显示原文和译文，或仅保留译文。</small></span>
+              <select id="youtube-subtitle-display-mode" data-setting="youtubeSubtitleDisplayMode">
+                <option value="bilingual" data-i18n="youtube.displayBilingual">双语字幕</option>
+                <option value="translation" data-i18n="youtube.displayTranslation">仅译文</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" id="selection-translation" hidden>
+          <header class="section-heading"><div><h2 data-i18n="settings.selectionSection.title">划词翻译</h2><p data-i18n="settings.selectionSection.description">选择文字后，可直接翻译、显示入口或按快捷键触发。</p></div></header>
+          <div class="section-card">
+            <div class="setting-row">
+              <span class="setting-copy"><strong data-i18n="settings.selectionService.label">划词翻译服务</strong><small data-i18n="settings.selectionService.hint">为划词翻译单独指定一个翻译服务。</small></span>
+              <span class="setting-control-stack scoped-service-stack">
+                <span class="translation-service-control">
+                  <img class="translation-service-current-icon" id="selection-translation-service-icon" alt="" aria-hidden="true" hidden>
+                  <select id="selection-translation-service"><option value="inherit" data-i18n="settings.selectionService.inherit">跟网页翻译一致</option></select>
+                </span>
+                <button class="service-test-action" id="test-selection-translation-service" type="button" data-i18n="settings.selectionService.test">测试此服务</button>
+              </span>
+            </div>
+            <div class="setting-row compound-setting">
+              <span class="setting-copy"><strong data-i18n="settings.selection.label">划词翻译</strong><small data-i18n="settings.selection.hint">选择划词后的触发方式，按键模式会保留选区并等待对应按键。</small></span>
+              <span class="setting-actions">
+                <select id="selection-mode" data-setting="selectionMode">
+                  <option value="instant" data-i18n="settings.selection.instant">直接触发</option>
+                  <option value="button" data-i18n="settings.selection.button">显示图标</option>
+                  <option value="dot" data-i18n="settings.selection.dot">显示小圆点</option>
+                  <option value="ctrl" data-i18n="settings.selection.ctrl">按 Ctrl 触发</option>
+                  <option value="alt" data-i18n="settings.selection.alt">按 ⌥ / Alt 触发</option>
+                  <option value="shift" data-i18n="settings.selection.shift">按 Shift 触发</option>
+                </select>
+                <label class="switch" for="selection-enabled"><input id="selection-enabled" data-setting="selectionEnabled" type="checkbox"><span class="switch-track"></span></label>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" id="hover-translation" hidden>
+          <header class="section-heading"><div><h2 data-i18n="settings.hoverSection.title">鼠标悬停</h2><p data-i18n="settings.hoverSection.description">控制指针停留在网页文字上时的翻译触发方式。</p></div></header>
+          <div class="section-card">
+            <div class="setting-row compound-setting">
+              <span class="setting-copy"><strong data-i18n="settings.hover.label">悬停字段翻译</strong><small data-i18n="settings.hover.hint">只翻译鼠标实际指向的最小文本字段，再次触发可恢复。</small></span>
+              <span class="setting-actions">
+                <select id="hover-translate-trigger" data-setting="hoverTranslateTrigger">
+                  <option value="ctrl" data-i18n="settings.hover.ctrl">按 Ctrl</option><option value="shift" data-i18n="settings.hover.shift">按 Shift</option><option value="alt" data-i18n="settings.hover.alt">按 Option / Alt</option>
+                  <option value="backquote" data-i18n="settings.hover.backquote">按 ` 键</option><option value="hold" data-i18n="settings.hover.hold">长按鼠标左键</option><option value="immediate" data-i18n="settings.hover.immediate">悬停立即翻译</option><option value="custom" data-i18n="settings.hover.custom">自定义快捷键</option>
+                </select>
+                <label class="switch" for="hover-translate-enabled"><input id="hover-translate-enabled" data-setting="hoverTranslateEnabled" type="checkbox"><span class="switch-track"></span></label>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" id="image-translation" hidden>
+          <header class="section-heading"><div><h2 data-i18n="settings.imageSection.title">图像 / 漫画</h2><p data-i18n="settings.imageSection.description">使用当前 AI 视觉模型翻译网页图片。右键菜单中的“翻译图片”始终可用。</p></div></header>
+          <div class="section-card">
+            <label class="setting-row" for="image-hover-button-enabled">
+              <span class="setting-copy"><strong data-i18n="settings.image.hoverButton.label">图片快捷翻译按钮</strong><small data-i18n="settings.image.hoverButton.hint">鼠标停留在图片上时显示翻译按钮；关闭后仍可使用右键菜单或悬停自动翻译。</small></span>
+              <span class="switch"><input id="image-hover-button-enabled" data-setting="imageHoverButtonEnabled" type="checkbox"><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row" for="image-hover-delay">
+              <span class="setting-copy"><strong data-i18n="settings.image.hoverDelay.label">悬停触发延迟</strong><small id="image-hover-delay-hint" data-i18n="settings.image.hoverDelay.hint">鼠标停留多久后显示快捷按钮或开始自动翻译。</small></span>
+              <span class="number-field">
+                <input id="image-hover-delay" data-setting="imageHoverDelayMs" type="number" min="0" max="3000" step="50" inputmode="numeric" aria-describedby="image-hover-delay-hint">
+                <span class="number-field__unit" data-i18n="settings.image.milliseconds" aria-hidden="true">毫秒</span>
+              </span>
+            </label>
+            <label class="setting-row" for="image-translate-on-hover">
+              <span class="setting-copy"><strong data-i18n="settings.image.translateOnHover.label">悬停时自动翻译图片</strong><small data-i18n="settings.image.translateOnHover.hint">无需点击按钮，达到悬停延迟后直接翻译当前图片。</small></span>
+              <span class="switch"><input id="image-translate-on-hover" data-setting="imageTranslateOnHover" type="checkbox"><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row" for="manga-page-button-enabled">
+              <span class="setting-copy"><strong data-i18n="settings.image.mangaPageButton.label">漫画页一键翻译入口</strong><small data-i18n="settings.image.mangaPageButton.hint">在长图或图片密集页面的悬浮球旁显示漫画按钮，点击后随滚动翻译新出现的图片。</small></span>
+              <span class="switch"><input id="manga-page-button-enabled" data-setting="mangaPageButtonEnabled" type="checkbox"><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row" for="image-manga-segmentation-enabled">
+              <span class="setting-copy"><strong data-i18n="settings.image.mangaSegmentation.label">长图 / 漫画分段识别</strong><small data-i18n="settings.image.mangaSegmentation.hint">将长图和漫画分成适合识别的区域，提升文字定位与阅读顺序的准确性。</small></span>
+              <span class="switch"><input id="image-manga-segmentation-enabled" data-setting="imageMangaSegmentationEnabled" type="checkbox"><span class="switch-track"></span></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section" id="floating-ball" hidden>
+          <header class="section-heading"><div><h2 data-i18n="settings.floatingSection.title">悬浮球</h2><p data-i18n="settings.floatingSection.description">控制网页边缘的翻译入口；它支持拖动、吸附和状态反馈。</p></div></header>
+          <div class="section-card">
+            <label class="setting-row" for="floating-ball-enabled">
+              <span class="setting-copy"><strong data-i18n="settings.floating.label">开启悬浮球</strong><small data-i18n="settings.floating.hint">开启后，悬浮球会吸附在网页左右边缘，点击即可翻译、显示原文或重试。</small></span>
+              <span class="switch"><input id="floating-ball-enabled" data-setting="floatingBallEnabled" type="checkbox"><span class="switch-track"></span></span>
+            </label>
+            <div class="floating-site-manager">
+              <div class="floating-site-manager-head">
+                <span class="setting-copy"><strong data-i18n="settings.floating.disabledSite.label">禁用网站</strong><small data-i18n="settings.floating.disabledSite.hint">当遇到下列网站时不显示悬浮球。</small></span>
+                <button class="floating-site-add" id="floating-site-add" type="button" data-i18n="settings.floating.disabledSite.add">添加</button>
+              </div>
+              <button class="floating-site-bulk-toggle" id="floating-site-bulk-toggle" type="button" data-i18n="settings.floating.disabledSite.bulk">批量操作</button>
+              <form class="floating-site-editor" id="floating-site-editor" hidden>
+                <label class="floating-site-editor-field" for="floating-site-pattern">
+                  <span data-i18n="settings.floating.disabledSite.pattern">网站或匹配规则</span>
+                  <input id="floating-site-pattern" type="text" maxlength="300" autocomplete="off" placeholder="example.com 或 *.example.com/*" data-i18n-placeholder="settings.floating.disabledSite.placeholder">
+                </label>
+                <span class="floating-site-editor-feedback" id="floating-site-editor-feedback" role="alert" hidden></span>
+                <span class="floating-site-editor-actions">
+                  <button id="floating-site-editor-cancel" type="button" data-i18n="common.cancel">取消</button>
+                  <button id="floating-site-editor-save" type="submit" data-i18n="common.save">保存</button>
+                </span>
+              </form>
+              <div class="floating-site-bulk-bar" id="floating-site-bulk-bar" hidden>
+                <label><input id="floating-site-select-all" type="checkbox"><span data-i18n="settings.floating.disabledSite.selectAll">全选</span></label>
+                <span>
+                  <button id="floating-site-delete-selected" type="button" data-i18n="settings.floating.disabledSite.deleteSelected">删除所选</button>
+                  <button id="floating-site-bulk-done" type="button" data-i18n="common.done">完成</button>
+                </span>
+              </div>
+              <div class="floating-site-list" id="floating-ball-disabled-hosts"></div>
+            </div>
+            <label class="setting-row floating-ball-option" for="floating-ball-click-action">
+              <span class="setting-copy"><strong data-i18n="settings.floating.clickAction.label">点击行为</strong><small data-i18n="settings.floating.clickAction.hint">选择点击悬浮球图标时执行的操作。</small></span>
+              <select id="floating-ball-click-action" data-setting="floatingBallClickAction">
+                <option value="toggle" data-i18n="settings.floating.clickAction.toggle">翻译 / 显示原文</option>
+                <option value="panel" data-i18n="settings.floating.clickAction.panel">显示翻译面板</option>
+              </select>
+            </label>
+            <label class="setting-row floating-ball-option" for="floating-ball-compact">
+              <span class="setting-copy"><strong data-i18n="settings.floating.compact.label">缩小悬浮球</strong><small data-i18n="settings.floating.compact.hint">开启后，悬浮球将以更小的尺寸显示，减少对网页内容的遮挡。</small></span>
+              <span class="switch"><input id="floating-ball-compact" data-setting="floatingBallCompact" type="checkbox"><span class="switch-track"></span></span>
+            </label>
+            <label class="setting-row floating-ball-option" for="floating-ball-transparency">
+              <span class="setting-copy"><strong data-i18n="settings.floating.transparency.label">透明度</strong><small data-i18n="settings.floating.transparency.hint">悬浮球收起时的透明度；100 为完全透明，0 为完全不透明。</small></span>
+              <input id="floating-ball-transparency" data-setting="floatingBallTransparency" type="number" min="0" max="100" step="5" inputmode="numeric">
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section" id="shortcuts" hidden>
+          <header class="section-heading"><div><h2 data-i18n="settings.shortcutsSection.title">快捷键</h2><p data-i18n="settings.shortcutsSection.description">在 Chrome 的扩展快捷键页面配置全局触发按键。</p></div></header>
+          <div class="section-card">
+            <div class="setting-row shortcut-setting">
+              <span class="setting-copy"><strong data-i18n="settings.shortcut.label">自定义快捷键</strong><small data-i18n="settings.shortcut.hint">快捷键由 Chrome 统一管理，修改后立即生效。</small></span>
+              <button class="shortcut-action" id="open-shortcuts" type="button"><span data-i18n="settings.shortcuts">配置 Chrome 自定义快捷键</span><span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="settings-footer"><span data-i18n="settings.footer.tagline">轻译 · 轻量双语阅读工具</span><span data-i18n="settings.footer.storage">隐私优先 · 请求直达所选服务</span></footer>
+      </main>
+    </div>
+    <div class="save-toast" id="save-toast" role="status" aria-live="polite" data-i18n="settings.saved">设置已保存</div>
+    <script src="../i18n.js"></script>
+    <script src="../provider-branding.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

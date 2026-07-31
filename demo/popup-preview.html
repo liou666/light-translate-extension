@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>轻译弹窗预览</title>
+  </head>
+  <body>
+    <script>
+      fetch("../popup/popup.html")
+        .then((response) => response.text())
+        .then((markup) => {
+          const previewMarkup = markup
+            .replace('href="popup.css"', 'href="../popup/popup.css"')
+            .replace('<script src="../i18n.js">', '<script src="popup-preview-shim.js"><\/script><script src="../i18n.js">')
+            .replace('src="popup.js"', 'src="../popup/popup.js"');
+          document.open();
+          document.write(previewMarkup);
+          document.close();
+        });
+    </script>
+  </body>
+</html>

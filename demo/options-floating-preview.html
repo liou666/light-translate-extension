@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>轻译悬浮球设置预览</title>
+  </head>
+  <body>
+    <script>
+      fetch("../options/options.html")
+        .then((response) => response.text())
+        .then((markup) => {
+          const previewMarkup = markup
+            .replace('href="options.css"', 'href="../options/options.css"')
+            .replace('<script src="../i18n.js">', '<script src="options-preview-shim.js"><\/script><script src="../i18n.js">')
+            .replace('src="options.js"', 'src="../options/options.js"');
+          document.open();
+          document.write(previewMarkup);
+          document.close();
+        });
+    </script>
+  </body>
+</html>

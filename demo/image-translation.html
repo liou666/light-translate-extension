@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image translation fixture</title>
+    <style>
+      :root { color-scheme: light; font-family: Arial, sans-serif; background: #f4f5f6; color: #202326; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 32px 20px 80px; }
+      main { width: min(920px, 100%); margin: 0 auto; display: grid; gap: 40px; }
+      figure { margin: 0; }
+      figcaption { margin: 0 0 10px; color: #626970; font-size: 13px; }
+      img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 8px 24px rgba(24, 28, 32, .12); }
+      .poster { aspect-ratio: 3 / 2; }
+      .comic { width: min(620px, 100%); margin-inline: auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <figure>
+        <figcaption>Poster</figcaption>
+        <img class="poster" id="poster" alt="English poster used for image translation testing">
+      </figure>
+      <figure>
+        <figcaption>Long strip</figcaption>
+        <img class="comic" id="comic" alt="English comic strip used for image translation testing">
+      </figure>
+    </main>
+    <script>
+      const makeCanvas = (width, height) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        return canvas;
+      };
+
+      const roundedRect = (context, x, y, width, height, radius, fill) => {
+        context.beginPath();
+        context.roundRect(x, y, width, height, radius);
+        context.fillStyle = fill;
+        context.fill();
+      };
+
+      const poster = makeCanvas(1200, 800);
+      const posterContext = poster.getContext("2d");
+      posterContext.fillStyle = "#ecf0ea";
+      posterContext.fillRect(0, 0, poster.width, poster.height);
+      posterContext.fillStyle = "#18372e";
+      posterContext.fillRect(0, 0, poster.width, 145);
+      posterContext.fillStyle = "#ffffff";
+      posterContext.font = "700 64px Arial";
+      posterContext.fillText("A BETTER WAY TO READ", 70, 96);
+      roundedRect(posterContext, 70, 220, 480, 180, 24, "#ffffff");
+      roundedRect(posterContext, 650, 220, 480, 180, 24, "#ffffff");
+      roundedRect(posterContext, 70, 485, 1060, 220, 24, "#e85e3d");
+      posterContext.fillStyle = "#202326";
+      posterContext.font = "700 40px Arial";
+      posterContext.fillText("Keep the original layout", 105, 292);
+      posterContext.font = "30px Arial";
+      posterContext.fillText("Translate text without losing context.", 105, 350);
+      posterContext.font = "700 40px Arial";
+      posterContext.fillText("Move at your own pace", 685, 292);
+      posterContext.font = "30px Arial";
+      posterContext.fillText("Restore the source at any time.", 685, 350);
+      posterContext.fillStyle = "#ffffff";
+      posterContext.font = "700 48px Arial";
+      posterContext.fillText("Knowledge should travel freely.", 112, 585);
+      posterContext.font = "32px Arial";
+      posterContext.fillText("One image, every language, no broken links.", 112, 650);
+      document.querySelector("#poster").src = poster.toDataURL("image/png");
+
+      const comic = makeCanvas(1000, 5000);
+      const comicContext = comic.getContext("2d");
+      comicContext.fillStyle = "#f8f8f6";
+      comicContext.fillRect(0, 0, comic.width, comic.height);
+      const lines = [
+        ["The city wakes before sunrise.", "Every window holds a different story."],
+        ["Did you bring the map?", "Yes, but the road has changed."],
+        ["We can still follow the river.", "Then we leave before the rain."],
+        ["Look, the bridge is ahead.", "This journey is only beginning."],
+      ];
+      lines.forEach((pair, index) => {
+        const top = 150 + index * 1180;
+        comicContext.fillStyle = index % 2 ? "#dce6df" : "#d8dde2";
+        comicContext.fillRect(70, top, 860, 940);
+        comicContext.strokeStyle = "#18372e";
+        comicContext.lineWidth = 10;
+        comicContext.strokeRect(70, top, 860, 940);
+        roundedRect(comicContext, 120, top + 90, 720, 210, 90, "#ffffff");
+        roundedRect(comicContext, 160, top + 610, 680, 210, 90, "#ffffff");
+        comicContext.fillStyle = "#202326";
+        comicContext.font = "700 38px Arial";
+        comicContext.textAlign = "center";
+        comicContext.fillText(pair[0], 480, top + 180);
+        comicContext.font = "32px Arial";
+        comicContext.fillText(pair[1], 500, top + 735);
+      });
+      document.querySelector("#comic").src = comic.toDataURL("image/png");
+    </script>
+  </body>
+</html>

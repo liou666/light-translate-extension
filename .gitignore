@@ -1,0 +1,11 @@
+.DS_Store
+.env*
+!.env.local.example
+dist/
+extension-runtime/
+node_modules/
+.cache/
+artifacts/
+design-qa.md
+_metadata/
+npm-debug.log*

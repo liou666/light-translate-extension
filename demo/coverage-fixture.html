@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Light Translate coverage fixture</title>
+    <style>
+      body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #202124; }
+      main { max-width: 760px; margin: 0 auto; padding: 0 24px 80px; }
+      .offscreen-start { height: 3000px; }
+      p { margin: 0 0 18px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="offscreen-start" aria-hidden="true"></div>
+      <section id="paragraphs"></section>
+    </main>
+    <script>
+      const container = document.querySelector("#paragraphs");
+      const fragment = document.createDocumentFragment();
+      for (let index = 1; index <= 1205; index += 1) {
+        const paragraph = document.createElement("p");
+        paragraph.innerHTML = `<span>R</span><span>ead paragraph ${index} and open </span><a href="#paragraph-${index}">the documentation</a><span> for details.</span>`;
+        fragment.append(paragraph);
+      }
+      container.append(fragment);
+    </script>
+  </body>
+</html>

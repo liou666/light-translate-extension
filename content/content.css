@@ -1,0 +1,303 @@
+light-translate-block {
+  display: block !important;
+  margin: 4px 0 8px !important;
+}
+
+light-translate-inline {
+  margin-inline-start: 4px !important;
+}
+
+.lyt-translation a,
+.lyt-translation button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Translation themes mirror Immersive Translate's theme vocabulary. */
+html[data-lyt-translation-theme="grey"] .lyt-translation__body {
+  color: #2f4f4f !important;
+}
+
+html[data-lyt-translation-theme="underline"] .lyt-translation__body {
+  border-bottom: 1px solid #72ece9 !important;
+}
+
+html[data-lyt-translation-theme="nativeUnderline"] .lyt-translation__body {
+  text-decoration: underline !important;
+  text-decoration-color: #72ece9 !important;
+}
+
+html[data-lyt-translation-theme="nativeDashed"] .lyt-translation__body {
+  text-decoration: underline dashed #72ece9 !important;
+}
+
+html[data-lyt-translation-theme="nativeDotted"] .lyt-translation__body {
+  text-decoration: underline dotted #72ece9 !important;
+}
+
+html[data-lyt-translation-theme="thinDashed"] .lyt-translation__body {
+  border-bottom: 1px dashed #ff374f !important;
+}
+
+html[data-lyt-translation-theme="dotted"] .lyt-translation__body {
+  padding-bottom: 3px !important;
+  background-image: linear-gradient(to right, #94a3b8 30%, transparent 0%) !important;
+  background-position: left bottom !important;
+  background-repeat: repeat-x !important;
+  background-size: 5px 1px !important;
+}
+
+html[data-lyt-translation-theme="dashed"] .lyt-translation__body {
+  padding-bottom: 2px !important;
+  background: linear-gradient(to right, #59c1bd 0 50%, transparent 50% 100%) repeat-x left bottom / 8px 2px !important;
+}
+
+html[data-lyt-translation-theme="wavy"] .lyt-translation__body {
+  text-decoration: underline wavy #72ece9 !important;
+}
+
+html[data-lyt-translation-theme="highlight"] .lyt-translation__body {
+  background: #ffff00 !important;
+  box-decoration-break: clone !important;
+  -webkit-box-decoration-break: clone !important;
+}
+
+html[data-lyt-translation-theme="marker"] .lyt-translation__body {
+  background: linear-gradient(90deg, rgba(251, 218, 65, .18), rgba(251, 218, 65, .92) 4% 92%, rgba(251, 218, 65, .32)) !important;
+  box-decoration-break: clone !important;
+  -webkit-box-decoration-break: clone !important;
+}
+
+html[data-lyt-translation-theme="marker2"] .lyt-translation__body {
+  font-weight: 700 !important;
+  text-shadow: 5px 0 7px #ffff00, -5px 0 7px #ffff00 !important;
+}
+
+html[data-lyt-translation-theme="weakening"] .lyt-translation {
+  opacity: .618 !important;
+}
+
+html[data-lyt-translation-theme="italic"] .lyt-translation__body {
+  font-style: italic !important;
+}
+
+html[data-lyt-translation-theme="bold"] .lyt-translation__body {
+  font-weight: 700 !important;
+}
+
+html[data-lyt-translation-theme="dashedBorder"] .lyt-translation {
+  padding: 6px !important;
+  border: 1px dashed #94a3b8 !important;
+}
+
+html[data-lyt-translation-theme="solidBorder"] .lyt-translation {
+  padding: 6px !important;
+  border: 1px solid #94a3b8 !important;
+}
+
+html[data-lyt-translation-theme="dividingLine"] .lyt-translation::before {
+  content: "" !important;
+  display: block !important;
+  width: min(80px, 10%) !important;
+  margin-bottom: 8px !important;
+  border-top: 1px dashed #94a3b8 !important;
+}
+
+html[data-lyt-translation-theme="blockquote"] .lyt-translation {
+  margin-top: 4px !important;
+  margin-bottom: 4px !important;
+  padding: 4px 0 4px 12px !important;
+  border-left: 4px solid #cc3355 !important;
+}
+
+html[data-lyt-translation-theme="paper"] .lyt-translation {
+  padding: 16px 24px !important;
+  background: #fffdf7 !important;
+  color: #1c1d20 !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .24) !important;
+}
+
+html[data-lyt-translation-theme="background"] .lyt-translation {
+  padding: 12px !important;
+  border-radius: 4px !important;
+  background: rgba(219, 175, 175, .22) !important;
+}
+
+html[data-lyt-translation-theme="mask"] .lyt-translation {
+  filter: blur(5px) !important;
+  transition: filter .2s ease !important;
+}
+
+html[data-lyt-translation-theme="mask"] *:hover > .lyt-translation {
+  filter: none !important;
+}
+
+html[data-lyt-translation-theme="opacity"] .lyt-translation {
+  opacity: .1 !important;
+  transition: opacity .2s ease !important;
+}
+
+html[data-lyt-translation-theme="opacity"] *:hover > .lyt-translation {
+  opacity: 1 !important;
+}
+
+html .lyt-translation[data-lyt-state="loading"],
+html .lyt-translation[data-lyt-state="error"] {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html .lyt-translation[data-lyt-state="loading"] {
+  display: inline !important;
+  float: none !important;
+  clear: none !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+html .lyt-translation[data-lyt-state="loading"] .lyt-translation__body,
+html .lyt-translation[data-lyt-state="error"] .lyt-translation__body {
+  display: inline-block !important;
+  color: inherit !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
+
+html .lyt-translation[data-lyt-state="loading"] .lyt-translation__layout,
+html .lyt-translation[data-lyt-state="error"] .lyt-translation__layout {
+  display: inline !important;
+  margin: 0 !important;
+}
+
+.lyt-translation__loading,
+.lyt-translation__failure {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .42em !important;
+  font: inherit !important;
+  font-size: max(12px, .82em) !important;
+  line-height: 1.4 !important;
+  vertical-align: baseline !important;
+}
+
+.lyt-translation__loading {
+  display: inline !important;
+  font-size: max(12px, 1em) !important;
+  line-height: inherit !important;
+}
+
+.lyt-translation__spinner {
+  display: inline !important;
+  width: 12px !important;
+  height: 12px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #e85e3d !important;
+  vertical-align: middle !important;
+  fill: none !important;
+  stroke: none !important;
+  animation: lyt-translation-spin .66s linear infinite !important;
+}
+
+.lyt-translation__failure {
+  max-width: min(46em, 78vw) !important;
+  color: inherit !important;
+}
+
+.lyt-translation__retry {
+  box-sizing: border-box !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #e85e3d !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+}
+
+.lyt-translation__retry:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent) !important;
+}
+
+.lyt-translation__retry:focus-visible {
+  outline: 2px solid #e85e3d !important;
+  outline-offset: 2px !important;
+}
+
+.lyt-translation__retry svg {
+  width: 12px !important;
+  height: 12px !important;
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+.lyt-translation__failure-reason {
+  min-width: 0 !important;
+  opacity: .72 !important;
+  overflow-wrap: anywhere !important;
+}
+
+@keyframes lyt-translation-spin { to { transform: rotate(360deg); } }
+
+html.lyt-hide-translations .lyt-translation {
+  display: none !important;
+}
+
+/* Like Sider's translation-only mode: source siblings are backed up and
+   cleared, then the existing translation node becomes the inline replacement. */
+html.lyt-translation-only:not(.lyt-hide-translations) .lyt-translation--replacement {
+  display: inline !important;
+  margin: 0 !important;
+}
+
+html.lyt-translation-only:not(.lyt-hide-translations) .lyt-translation--replacement .lyt-translation__layout--inline {
+  margin-inline-start: 0 !important;
+}
+
+html.lyt-translation-only:not(.lyt-hide-translations) .lyt-translation--replacement .lyt-translation__layout--block {
+  display: inline-block !important;
+  margin: 0 !important;
+}
+
+#lyt-image-translation-root {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483645 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  contain: layout style paint !important;
+}
+
+@media print {
+  #lyt-floating-root,
+  #lyt-selection-root,
+  #lyt-image-translation-root {
+    display: none !important;
+  }
+
+  .lyt-translation {
+    break-inside: avoid !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lyt-translation__spinner { animation: none !important; }
+}

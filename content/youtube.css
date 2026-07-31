@@ -1,0 +1,166 @@
+#light-translate-youtube-control {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-self: stretch !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  vertical-align: top !important;
+  transform: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  line-height: normal !important;
+}
+#light-translate-youtube-control::before,
+#light-translate-youtube-control::after {
+  content: none !important;
+  display: none !important;
+}
+#ytp-caption-window-container.lyt-youtube-native-hidden { visibility: hidden !important; }
+.lyt-youtube-subtitles {
+  --lyt-youtube-caption-color: #fff;
+  --lyt-youtube-caption-background: rgba(8, 8, 8, .76);
+  --lyt-youtube-accent: #f04a17;
+  --lyt-youtube-caption-font-family: "YouTube Noto", Roboto, Arial, sans-serif;
+  --lyt-youtube-caption-font-size: clamp(16px, 1.65vw, 30px);
+  --lyt-youtube-caption-font-weight: 500;
+  --lyt-youtube-caption-line-height: 1.35;
+  --lyt-youtube-caption-letter-spacing: 0;
+  --lyt-youtube-caption-text-shadow: 0 1px 2px #000;
+  position: absolute !important;
+  z-index: 59 !important;
+  left: 50% !important;
+  bottom: 9% !important;
+  width: max-content !important;
+  max-width: 92% !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
+  pointer-events: none !important;
+}
+.lyt-youtube-subtitles[hidden] { display: none !important; }
+.lyt-youtube-subtitles__box {
+  display: grid !important;
+  justify-items: center !important;
+  color: var(--lyt-youtube-caption-color) !important;
+  font-family: var(--lyt-youtube-caption-font-family) !important;
+  font-size: var(--lyt-youtube-caption-font-size) !important;
+  font-weight: var(--lyt-youtube-caption-font-weight) !important;
+  line-height: var(--lyt-youtube-caption-line-height) !important;
+  letter-spacing: var(--lyt-youtube-caption-letter-spacing) !important;
+  text-shadow: var(--lyt-youtube-caption-text-shadow) !important;
+}
+.lyt-youtube-subtitles__source,
+.lyt-youtube-subtitles__translation {
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 2px 8px !important;
+  color: inherit !important;
+  background: var(--lyt-youtube-caption-background) !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-shadow: inherit !important;
+  white-space: pre-wrap !important;
+}
+.lyt-youtube-subtitles__translation { min-height: 1.35em !important; }
+.lyt-youtube-spinner { display:inline-block!important;width:12px!important;height:12px!important;border:2px solid rgba(240,74,23,.3)!important;border-top-color:var(--lyt-youtube-accent)!important;border-radius:50%!important;animation:lyt-youtube-spin .66s linear infinite!important; }
+.lyt-youtube-subtitles__retry { border:0!important;padding:2px 7px!important;background:transparent!important;color:var(--lyt-youtube-accent)!important;font:inherit!important;cursor:pointer!important;pointer-events:auto!important; }
+.lyt-youtube-subtitles__ai-state {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: min(440px, calc(100vw - 28px)) !important;
+  min-height: 60px !important;
+  padding: 10px 12px !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 8px !important;
+  background: rgba(24,24,24,.94) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35) !important;
+  color: #fff !important;
+  font: 400 13px/18px Roboto,Arial,sans-serif !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+  text-shadow: none !important;
+  pointer-events: auto !important;
+}
+.lyt-youtube-subtitles__ai-icon {
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+  color: #ff8062 !important;
+}
+.lyt-youtube-subtitles__ai-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.lyt-youtube-subtitles__ai-icon.is-loading {
+  width: 18px !important;
+  height: 18px !important;
+  flex-basis: 18px !important;
+  margin: 0 3px !important;
+  border: 2px solid rgba(240,74,23,.28) !important;
+  border-top-color: var(--lyt-youtube-accent) !important;
+  border-radius: 50% !important;
+  animation: lyt-youtube-spin .66s linear infinite !important;
+}
+.lyt-youtube-subtitles__ai-copy {
+  min-width: 0 !important;
+  flex: 1 !important;
+  display: grid !important;
+}
+.lyt-youtube-subtitles__ai-copy strong {
+  overflow: hidden !important;
+  color: #fff !important;
+  font: 600 14px/20px Roboto,Arial,sans-serif !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.lyt-youtube-subtitles__ai-copy small {
+  overflow: hidden !important;
+  color: rgba(255,255,255,.68) !important;
+  font: 400 12px/18px Roboto,Arial,sans-serif !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.lyt-youtube-subtitles__ai-action {
+  box-sizing: border-box !important;
+  min-width: 86px !important;
+  height: 34px !important;
+  flex: 0 0 auto !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--lyt-youtube-accent) !important;
+  color: #fff !important;
+  font: 600 13px/18px Roboto,Arial,sans-serif !important;
+  letter-spacing: 0 !important;
+  cursor: pointer !important;
+}
+.lyt-youtube-subtitles__ai-action:hover { background: #ff6338 !important; }
+.lyt-youtube-subtitles__ai-action:focus-visible { outline: 2px solid #fff !important; outline-offset: 2px !important; }
+@media (max-width: 520px) {
+  .lyt-youtube-subtitles__ai-state { min-height: 56px !important; padding: 9px 10px !important; }
+  .lyt-youtube-subtitles__ai-copy small { white-space: normal !important; }
+  .lyt-youtube-subtitles__ai-action { min-width: 76px !important; padding: 0 10px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lyt-youtube-spinner,
+  .lyt-youtube-subtitles__ai-icon.is-loading { animation-duration: 1.5s !important; }
+}
+@keyframes lyt-youtube-spin { to { transform:rotate(360deg); } }

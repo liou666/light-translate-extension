@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>轻译宿主布局回归测试</title>
+    <link rel="stylesheet" href="../content/content.css">
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; color: #303030; font-family: Arial, sans-serif; }
+      nav { height: 54px; background: #111; }
+      main { width: min(1170px, calc(100% - 40px)); margin: 18px auto 80px; }
+      .search-card { padding: 26px 30px 24px; border: 1px solid #ddd; border-radius: 6px; background: #eee; }
+      .brand { display: flex; align-items: center; gap: 8px; color: #064e7a; font: 700 22px Georgia, serif; }
+      .logo { color: #d0131a; font: 900 42px/1 Arial, sans-serif; }
+      .search { height: 66px; margin-top: 22px; border: 1px solid #ccc; border-radius: 6px; background: white; }
+      .btn-group { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+      .btn { padding: 10px 20px; border: 1px solid #bbb; background: white; font: 16px Arial, sans-serif; }
+      article { margin-top: 48px; }
+      h1 { margin: 0; font-size: 32px; line-height: 1.55; }
+      .expl-panel { margin-top: 40px; font-size: 27px; line-height: 1.5; }
+      .expl a { color: #0877c9; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <nav></nav>
+    <main>
+      <section class="search-card">
+        <div class="brand"><span class="logo">YouGlish</span><span>for English ▼</span></div>
+        <div class="search"></div>
+        <div class="btn-group">
+          <button class="btn">All</button><button class="btn">US</button><button class="btn">UK</button><button class="btn">AUS</button>
+        </div>
+      </section>
+
+      <article>
+        <h1>
+          Master English pronunciation naturally! Learn how to pronounce tricky sounds like a native with YouGlish's real-world clips. No more dictionary confusion, just real English in context.
+          <span class="lyt-translation" data-lyt-state="ready" lang="zh-Hans" dir="auto"><span class="lyt-translation__body">自然掌握英语发音！通过 YouGlish 的真实片段，学习如何像母语者一样发音复杂的音。不再有词典混淆，只有真实的英语语境。</span></span>
+        </h1>
+
+        <div class="expl-panel">
+          Examples:
+          <span class="expl">
+            <a href="#">power</a>, <a href="#">courage</a>, <a href="#">coup de grâce</a>, <a href="#">how's it going?</a> <a href="#">(Advanced search)</a>
+            <span class="lyt-translation" data-lyt-state="ready" lang="zh-Hans" dir="auto"><span class="lyt-translation__body">力量，勇气，致命一击，怎么样？（高级检索）</span></span>
+          </span>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

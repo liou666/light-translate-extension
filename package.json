@@ -1,0 +1,21 @@
+{
+  "name": "light-translate-extension",
+  "version": "0.6.4",
+  "private": true,
+  "description": "轻量、沉浸式的网页与划词翻译浏览器扩展",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "check": "npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "^0.80.7",
+    "onnxruntime-web": "^1.27.0"
+  }
+}

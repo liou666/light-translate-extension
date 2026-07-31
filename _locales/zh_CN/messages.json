@@ -1,0 +1,17 @@
+{
+  "extensionName": {
+    "message": "轻译"
+  },
+  "extensionShortName": {
+    "message": "轻译"
+  },
+  "extensionDescription": {
+    "message": "轻量的网页双语与划词翻译。保留原文，译文像批注一样自然出现。"
+  },
+  "actionTitle": {
+    "message": "轻译"
+  },
+  "hoverCommandDescription": {
+    "message": "翻译或恢复鼠标所在段落"
+  }
+}

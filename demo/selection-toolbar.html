@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selection toolbar regression fixture</title>
+    <link rel="stylesheet" href="../content/content.css">
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f2eee6; color: #222821; font-family: Georgia, serif; }
+      main { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 120px 0; }
+      .kicker { color: #b44f37; font: 700 11px/1.2 "Avenir Next", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { max-width: 650px; margin: 18px 0 28px; font-size: 48px; font-weight: 400; line-height: 1.08; }
+      p { max-width: 680px; margin: 0; font-size: 21px; line-height: 1.72; }
+      #selection-sample { background: linear-gradient(transparent 68%, rgba(232, 94, 61, .18) 68%); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="kicker">Reading notes</div>
+      <h1>Small details make unfamiliar places feel like home.</h1>
+      <p><span id="selection-sample">Walking without a destination changes the scale of attention.</span> A painted doorway or a handwritten lunch menu becomes part of the day instead of background noise.</p>
+    </main>
+    <script>
+      const translations = {
+        "zh-Hans": "没有目的地的散步，会改变我们留意世界的尺度。",
+        "zh-Hant": "沒有目的地的散步，會改變我們留意世界的尺度。",
+        en: "Walking without a destination changes the scale of attention.",
+        ja: "目的地を決めずに歩くと、物事への注意の向け方が変わる。",
+        ko: "목적지 없이 걷다 보면 세상을 바라보는 주의의 크기가 달라진다.",
+        es: "Caminar sin destino cambia la escala de nuestra atención.",
+        fr: "Marcher sans destination change l'échelle de notre attention.",
+        de: "Zielloses Gehen verändert den Maßstab unserer Aufmerksamkeit.",
+        pt: "Caminhar sem destino muda a escala da nossa atenção.",
+        ru: "Прогулка без цели меняет масштаб нашего внимания.",
+        ar: "المشي بلا وجهة يغيّر نطاق انتباهنا.",
+      };
+      const syncSettings = {
+        uiLanguage: "zh-CN",
+        sourceLanguage: "auto",
+        targetLanguage: "zh-Hans",
+        translationService: "google",
+        aiExpert: "general",
+        contextAwareTranslation: false,
+        autoTranslate: false,
+        autoTranslateHosts: {},
+        autoTranslateLanguages: {},
+        selectionEnabled: true,
+        selectionMode: "instant",
+        hoverTranslateEnabled: false,
+        hoverTranslateTrigger: "ctrl",
+        floatingBallEnabled: false,
+        floatingBallClickAction: "toggle",
+        floatingBallSide: "right",
+        floatingBallTransparency: 30,
+        translationOnly: false,
+        youtubeBilingualEnabled: true,
+        youtubeBilingualOn: false,
+        translationTheme: "none",
+      };
+      const mergeDefaults = (defaults, values) => typeof defaults === "object" && !Array.isArray(defaults)
+        ? { ...defaults, ...values }
+        : values;
+      const chromeMock = {
+        storage: {
+          sync: {
+            get: async (defaults) => mergeDefaults(defaults, syncSettings),
+            set: async () => {},
+          },
+          local: {
+            get: async (defaults) => mergeDefaults(defaults, {}),
+            set: async () => {},
+          },
+          onChanged: { addListener: () => {} },
+        },
+        runtime: {
+          onMessage: { addListener: () => {} },
+          getURL: (path) => new URL(`../${path}`, location.href).href,
+          sendMessage: async (message) => {
+            if (message?.type !== "LIGHT_TRANSLATE_BATCH") return { ok: true };
+            const target = message.payload.targetLanguage;
+            return {
+              ok: true,
+              data: {
+                translations: message.payload.items.map((item) => ({
+                  id: item.id,
+                  translation: translations[target] || `[${target}] ${item.text}`,
+                })),
+                failures: [],
+              },
+            };
+          },
+        },
+        i18n: {
+          detectLanguage: async () => ({
+            isReliable: true,
+            languages: [{ language: "en", percentage: 100 }],
+          }),
+        },
+      };
+      Object.assign(globalThis.chrome || (globalThis.chrome = {}), chromeMock);
+    </script>
+    <script src="../i18n.js"></script>
+    <script src="../content/core.js"></script>
+    <script src="../content/content.js"></script>
+    <script>
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          const sample = document.querySelector("#selection-sample");
+          const range = document.createRange();
+          range.selectNodeContents(sample);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          sample.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+        }, 250);
+      });
+    </script>
+  </body>
+</html>

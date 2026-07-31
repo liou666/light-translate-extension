@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>悬浮面板视觉对照</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #eef0ed;
+      color: #1d2b24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px;
+    }
+
+    main {
+      width: min-content;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 323px 320px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    figcaption {
+      color: #59635d;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 14px 36px rgba(29, 43, 36, .12);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <figure>
+      <figcaption>参考：沉浸式翻译（323 × 575）</figcaption>
+      <img src="../artifacts/reference-panel-normalized.png" width="323" height="575" alt="沉浸式翻译悬浮面板参考图">
+    </figure>
+    <figure>
+      <figcaption>实现：轻译（320 × 568）</figcaption>
+      <img src="../artifacts/floating-panel-implementation.png" width="320" height="568" alt="轻译悬浮面板实现截图">
+    </figure>
+  </main>
+</body>
+</html>
